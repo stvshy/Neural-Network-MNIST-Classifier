@@ -35,14 +35,28 @@ The solution is based on a Feed-Forward Neural Network (Sequential Model) with t
 *   **Epochs:** 10
 *   **Batch Size:** 32
 
+## 🧪 Experiments & Analysis
+Beyond the base model, I conducted several experiments to demonstrate neural network behaviors (included in the `Experimental Section` of the notebook):
+
+1.  **Network Capacity (Underfitting):** Reduced the network to a single hidden layer with 10 neurons. 
+    *   *Observation:* Significant drop in accuracy due to insufficient model capacity.
+2.  **Activation Functions (ReLU vs. Sigmoid):** Compared convergence speed.
+    *   *Observation:* **ReLU** proved to be much faster and more efficient than Sigmoid, avoiding the vanishing gradient problem.
+3.  **Overfitting Analysis:** Trained the model for 40 epochs.
+    *   *Observation:* While training loss continued to decrease, validation loss started increasing around epoch 15, clearly indicating the moment the model started memorizing data instead of generalizing (Overfitting).
+
 ## 📊 Results
-The model was evaluated on the unseen test dataset (10,000 images).
+The final Base Model was evaluated on the unseen test dataset (10,000 images).
 
 | Metric | Result |
 | :--- | :--- |
 | **Accuracy** | **~98%** |
 | **Precision** | High (>0.97) for most digits |
 | **Recall** | High (>0.97) for most digits |
+
+**Key Insights from Confusion Matrix:**
+*   The model performs exceptionally well on distinct digits like 0 and 1.
+*   Most frequent errors occur between similar shapes, e.g., **4 vs 9** and **7 vs 9**.
 
 ## 🛠️ Technologies Used
 *   **Python**
